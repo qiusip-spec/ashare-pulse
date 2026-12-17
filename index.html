@@ -77,7 +77,7 @@ body:not(.enhanced) #tracks:target~#workspace,.trackView #hero{display:none}
 <main class="wrap" id="overview">
 <section id="hero">
 <div id="art" aria-hidden="true"></div>
-<div class="heroInfo"><div class="overline"><span id="date">2026-12-17</span><span class="sep"></span><span class="cadence"><i></i>每 30 分钟采集</span></div>
+<div class="heroInfo"><div class="overline"><span id="date">2026-12-17</span><span class="sep"></span><span class="cadence"><i></i>每小时采集一次</span></div>
 <h1>A股市场情报</h1>
 <div id="summary"><span>23:22 更新</span><span>今日重点 <b>10</b></span><span>本轮新增 <b>1</b></span></div></div>
 </section>
@@ -325,7 +325,7 @@ document.addEventListener('click',async ev=>{
   if(d.issue||d.latest!=null){try{await change(d.issue||list[0])}catch{notice('暂时无法读取该期，已保留当前内容')}return}
   if(d.refresh!=null){refresh(true);return}
   if(b.id==='method'){
-    show('排序与来源说明',`<div class="copy"><h4>本期覆盖时段</h4><p>${e(r.start)} 至 ${e(r.id)}（北京时间）</p><p>${e(r.brief)}</p><h4>如何排序</h4><p>按北京时间的简报收录日汇总，每半小时重新比较，最多展示十条。同一事件采用最新进展，原披露日期保留。影响幅度与范围占 30%，证据强度占 25%，相较原有判断的变化占 20%，兑现速度占 15%，持续性占 10%。同分优先证据更强、收录更晚的事件。</p><p>“本轮新增”可查看本期全部入选事件，包括未进日榜的事件。零新增时保留当日重点。历史简报展示各期原始排序，未核实的传言不入榜。</p><p>利好、利空或分化均指潜在业务影响。点击“查看分析”核对公司关系、判断条件及原文。</p><h4>本期来源</h4>${r.coverage.map(([name,time,note,url])=>`<p>${ext(url,name)}　${e(time)}<br>${e(note)}</p>`).join('')}</div>`)
+    show('排序与来源说明',`<div class="copy"><h4>本期覆盖时段</h4><p>${e(r.start)} 至 ${e(r.id)}（北京时间）</p><p>${e(r.brief)}</p><h4>如何排序</h4><p>按北京时间的简报收录日汇总，每小时重新比较，最多展示十条。同一事件采用最新进展，原披露日期保留。影响幅度与范围占 30%，证据强度占 25%，相较原有判断的变化占 20%，兑现速度占 15%，持续性占 10%。同分优先证据更强、收录更晚的事件。</p><p>“本轮新增”可查看本期全部入选事件，包括未进日榜的事件。零新增时保留当日重点。历史简报展示各期原始排序，未核实的传言不入榜。</p><p>利好、利空或分化均指潜在业务影响。点击“查看分析”核对公司关系、判断条件及原文。</p><h4>本期来源</h4>${r.coverage.map(([name,time,note,url])=>`<p>${ext(url,name)}　${e(time)}<br>${e(note)}</p>`).join('')}</div>`)
   }
 });
 hero();render();
